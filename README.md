@@ -32,14 +32,14 @@ A partir disso, defini 5 perguntas:
 
 ## Principais resultados
 
-- **Tamanho:** [X]% dos clientes deram calote no mês seguinte.
-- **Perfil:** [principal achado sobre limite/idade].
-- **Sinal de alerta:** quem estava com 2 ou mais meses de atraso em setembro tem **[X] vezes mais risco** do que quem estava em dia.
-- **Dinheiro em risco:** [onde ele está concentrado].
-- **Modelo:** o LightGBM chegou a AUC de **[X]**, contra [X] da regressão logística.
-- **Política de crédito:** aprovando cerca de [X]% dos clientes, a inadimplência entre os aprovados cairia de [X]% para [X]%.
+- **Tamanho:** 22,1% dos clientes deram calote no mês seguinte, com cerca de NT$ 322 milhões em faturas de clientes inadimplentes.
+- **Perfil:** o risco cai de forma contínua com o limite, de 31,8% na faixa mais baixa para 13,8% na mais alta. A idade faz pouca diferença.
+- **Sinal de alerta:** quem estava com 2 ou mais meses de atraso em setembro tem **5 vezes mais risco** do que quem estava em dia (69,6% contra 13,8%).
+- **Dinheiro em risco:** a faixa de limite mais alto tem a menor taxa de calote, mas concentra a maior parte do dinheiro em risco (25,4%).
+- **Modelo:** o LightGBM chegou a AUC de **0,776**, contra 0,746 da regressão logística.
+- **Política de crédito:** aprovando cerca de 79% dos clientes, a inadimplência entre os aprovados cairia de 22,1% para 13,2%, barrando 53% dos calotes.
 
-**Recomendação:** [em 2 frases, o que o banco deveria fazer].
+**Recomendação:** o atraso recente deveria virar uma regra de alerta imediata, já que quase 7 em cada 10 clientes com 2+ meses de atraso dão calote. Na cobrança, o banco não deveria olhar só a taxa, porque o dinheiro em risco está mais nos clientes de limite alto.
 
 ## Como fiz
 
@@ -69,7 +69,7 @@ Python · pandas · SQLite · matplotlib · scikit-learn · LightGBM · SHAP
 
 ## Como rodar
 
-1. Abra o notebook `analise-risco-credito.ipynb` no Google Colab ou no Jupyter.
+1. Abra o notebook `analise_risco_credito.ipynb` no Google Colab ou no Jupyter.
 2. Rode todas as células em ordem. O próprio notebook instala as bibliotecas e baixa os dados da UCI.
 
 Para rodar localmente:
@@ -81,8 +81,8 @@ pip install pandas matplotlib scikit-learn lightgbm shap ucimlrepo
 ## Estrutura
 
 ```
-analise-risco-credito/
-├── analise-risco-credito.ipynb   # notebook com a análise completa
+AnaliseDeCredito/
+├── analise_risco_credito.ipynb   # notebook com a análise completa
 └── README.md
 ```
 
